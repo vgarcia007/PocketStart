@@ -1,0 +1,5 @@
+set -e
+z=${ZIG:-zig}
+r=${1:?Pass rootfs directory}
+$z cc -target arm-linux-musleabi -mcpu=arm926ej_s -Os -ffreestanding -fno-stack-protector -c pocket.c -o pocket.o
+$z ld.lld -m armelf_linux_eabi -dynamic-linker /lib/ld-uClibc.so.0 -o pocket pocket.o "$r"/usr/lib/libSDL-1.2.so.0 "$r"/usr/lib/libSDL_ttf-2.0.so.0 "$r"/lib/libc.so.0

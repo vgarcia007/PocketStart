@@ -1,0 +1,21 @@
+#!/bin/sh
+cd /mnt/apps/pocketstart || exit 1
+export HOME=/mnt
+export SDL_NOMOUSE=1
+for d in GB GBC GBA NES SNES SMD SMS PCE NEOGEO MAME PC; do
+ for f in /mnt/roms/$d/* /mnt/roms/$d/DOOM/*.wad /mnt/roms/$d/DOS/Keen1/KEEN1.EXE; do
+  [ -f "$f" ] || continue
+  case "$f" in
+   */neogeo.zip) continue;;
+   *.gb|*.gbc|*.gba|*.nes|*.sfc|*.smc|*.md|*.sms|*.pce|*.zip|*.wad|*/KEEN1.EXE) printf '%s\n' "$f";;
+  esac
+ done
+done >/tmp/pocket.list
+while :; do
+ ./pocket
+ case $? in
+  42) continue;;
+  43) sync; poweroff; exit;;
+  *) exit;;
+ esac
+done
