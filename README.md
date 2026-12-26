@@ -4,7 +4,7 @@ Ein deutscher Launcher für den **PocketGo V1 (2019)**. Große Schrift, fünf Sp
 
 | Favoriten | Alle Spiele | Spiele eines Systems |
 |---|---|---|
-| ![Favoriten](docs/0.png) | ![Systemauswahl](docs/1.png) | ![GBA](docs/2.png) |
+| ![Favoriten](docs/favoriten.png) | ![Systemauswahl](docs/systeme.png) | ![GBA](docs/spiele.png) |
 
 *Am PC mit dem Menücode und Beispieldaten gerendert. Die Schrift kann auf dem Gerät leicht abweichen.*
 
